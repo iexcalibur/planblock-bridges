@@ -1,0 +1,59 @@
+[project]
+name = "planblock-bridges"
+version = "0.1.0"
+description = "Framework bridges for PlanBlock — convert plans into LangGraph, CrewAI, AutoGen, and more"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Shubham", email = "shubhamkannojia10@gmail.com" }]
+keywords = ["ai", "agents", "planning", "langgraph", "crewai", "autogen", "planblock"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "planblock>=0.3.0",
+]
+
+[project.optional-dependencies]
+langgraph = ["langgraph>=0.2.0"]
+crewai = ["crewai>=0.30.0"]
+autogen = ["pyautogen>=0.2.0"]
+all = [
+    "langgraph>=0.2.0",
+    "crewai>=0.30.0",
+    "pyautogen>=0.2.0",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+    "mypy>=1.10",
+]
+
+[project.urls]
+Homepage = "https://github.com/iexcalibur/planblock-bridges"
+Repository = "https://github.com/iexcalibur/planblock-bridges"
+"Core SDK" = "https://github.com/iexcalibur/planblock"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
